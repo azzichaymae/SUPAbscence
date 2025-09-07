@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="450.0" prefWidth="802.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21">
+    <!-- Header Section -->
+    <top>
+        <VBox alignment="CENTER" spacing="10">
+            <Label prefHeight="26.0" prefWidth="270.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Systéme de Gestion d'Absence" />
+            <Separator />
+        </VBox>
+    </top>
+
+    <!-- Main Content Section -->
+    <center>
+        <HBox alignment="CENTER" spacing="20">
+            <!-- Add Absence Section -->
+            <VBox alignment="CENTER" prefWidth="300" spacing="15">
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Ajouter Absence" />
+                <GridPane hgap="10" vgap="10">
+                    <Label text="ID Etudiant:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <DatePicker GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Filière:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+                <Button text="Ajouter" />
+            </VBox>
+
+            <!-- View Absences Section -->
+            <VBox alignment="CENTER" prefWidth="400" spacing="15">
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Afficher Absences" />
+                <TableView prefHeight="200">
+                    <columns>
+                        <TableColumn prefWidth="88.0" text="ID Etudiant" />
+                        <TableColumn prefWidth="94.0" text="Date" />
+                        <TableColumn prefWidth="217.0" text="Filière" />
+                    </columns>
+                </TableView>
+                <Button text="Actualiser" />
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- Footer Section -->
+  
+</BorderPane>

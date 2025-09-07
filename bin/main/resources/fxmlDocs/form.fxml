@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainContent" prefHeight="512.0" prefWidth="1009.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.FormController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefHeight="501.0" prefWidth="204.0" spacing="10" style="-fx-background-color: #f0f0f0;">
+            <Label fx:id="labelFormation" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Formations">
+                <VBox.margin>
+                    <Insets left="4.0" />
+                </VBox.margin>
+            </Label>
+            <TreeView fx:id="sidebarTreeView" />
+            <!-- Spacer -->
+            <Region prefHeight="385.0" prefWidth="238.0" VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnDeconnect" alignment="CENTER_LEFT" onAction="#deconnectUser" text="Deconnexion">
+                <VBox.margin>
+                    <Insets bottom="10.0" left="69.0" />
+                </VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <HBox alignment="CENTER" spacing="20">
+        
+            <VBox alignment="CENTER" prefHeight="500.0" prefWidth="280.0" spacing="15">
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Ajouter Absence" />
+                
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Etudiant:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="studentInput" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <DatePicker fx:id="dateInput" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Heure:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <ComboBox fx:id="timeDropdown" prefHeight="25.0" prefWidth="189.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Module:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+               <ComboBox fx:id="moduleInput" prefHeight="25.0" prefWidth="188.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    
+                    <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                </GridPane>
+
+                <Button fx:id="addBtn" onAction="#addAbsence" text="Ajouter" />
+            <Label fx:id="errorEmpty" textAlignment="CENTER" textFill="#d71313">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <HBox.margin>
+               <Insets left="11.0" />
+            </HBox.margin>
+            </VBox>
+
+            <!-- VIEW STUDENTS & ABSENCES SECTION -->
+            <VBox alignment="CENTER" prefHeight="500.0" prefWidth="510.0" spacing="15">
+
+                <!-- Table for ALL Students -->
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Liste des Étudiants" />
+                <TableView fx:id="allStudentsTable" prefHeight="162.0" prefWidth="496.0">
+                    <columns>
+                        <TableColumn fx:id="allStudNameCol" prefWidth="169.0" text="Étudiant" />
+                        <TableColumn fx:id="allStudClassCol" prefWidth="135.0" text="Classe" />
+                    </columns>
+               <VBox.margin>
+                  <Insets right="6.0" />
+               </VBox.margin>
+                </TableView>
+
+                <!-- Table for Absences -->
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Liste des Absences" />
+                <TableView fx:id="studentTable" prefHeight="209.0" prefWidth="496.0">
+                    <columns>
+                        <TableColumn fx:id="studentColumn" prefWidth="159.0" text="Etudiant" />
+                        
+                        <TableColumn fx:id="ModuleColumn" prefWidth="127.0" text="Module" />
+                        <TableColumn fx:id="dateColumn" prefWidth="151.0" text="Date" />
+                    </columns>
+                    <VBox.margin>
+                        <Insets right="6.0" />
+                    </VBox.margin>
+                </TableView>
+            <HBox alignment="TOP_CENTER" prefHeight="28.0" prefWidth="502.0">
+               <children>
+      
+                      <Button fx:id="refreshBtn" onAction="#showAbs"  text="Actualiser">
+                     <HBox.margin>
+                        <Insets right="11.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#exportDataToExcel" prefHeight="25.0" prefWidth="100.0" text="Fichier Excel" />
+               </children>
+            </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,104 @@
+/* General styling for the application */
+.root {
+     -fx-font-family: 'Arial, sans-serif';
+     -fx-font-size: 14px;
+     -fx-background-color: #f4f4f4;
+ }
+ 
+ /* VBox containing the TreeView */
+ .vbox {
+     -fx-padding: 10;
+     -fx-spacing: 10;
+     -fx-background-color: #ffffff;
+     -fx-border-color: #dddddd;
+     -fx-border-width: 1;
+     -fx-border-radius: 5;
+     -fx-background-radius: 5;
+ }
+ 
+ /* TreeView styling */
+ .tree-view {
+     -fx-background-color: #ffffff;
+     -fx-border-color: #dddddd;
+     -fx-border-width: 1;
+     -fx-border-radius: 5;
+     -fx-background-radius: 5;
+     -fx-padding: 5;
+     -fx-max-width: 300px; 
+     -fx-height: 600px; 
+ }
+ 
+ /* TreeItem styling */
+ .tree-cell {
+     -fx-text-fill: #333333;
+     -fx-background-color: transparent;
+     -fx-padding: 5 10;
+     -fx-border-color: transparent;
+     -fx-border-width: 0;
+     -fx-font-weight: normal;
+ }
+ 
+ .tree-cell:hover {
+     -fx-background-color: #eeeeee;
+ }
+ 
+ .tree-cell:selected {
+     -fx-background-color: #009688;
+     -fx-text-fill: #ffffff;
+     -fx-font-weight: bold;
+ }
+ 
+ /* Styling for degree and module nodes */
+ .tree-cell .text {
+     -fx-padding: 2 5;
+     -fx-font-size: 12px;
+ }
+ 
+ /* Styling for the root node */
+ .tree-item:root {
+     -fx-font-size: 16px;
+     -fx-font-weight: bold;
+     -fx-text-fill: #444444;
+ }
+ 
+ /* ScrollBar styling */
+ .scroll-bar {
+     -fx-background-color: transparent;
+ }
+ 
+ .scroll-bar:vertical .thumb {
+     -fx-background-color: #cccccc;
+     -fx-background-insets: 2;
+     -fx-background-radius: 5;
+ }
+ 
+ .scroll-bar:vertical .track {
+     -fx-background-color: #f4f4f4;
+ }
+ 
+ /* Button styling */
+ .button {
+     -fx-background-color: #009688;
+     -fx-text-fill: #ffffff;
+     -fx-padding: 5 10;
+     -fx-font-size: 14px;
+     -fx-border-radius: 5;
+     -fx-background-radius: 5;
+     -fx-border-color: transparent;
+ }
+ 
+ .button:hover {
+     -fx-background-color: #00796b;
+ }
+ 
+ .button:pressed {
+     -fx-background-color: #004d40;
+ }
+ 
+ /* Position the reconnect button at the bottom of the sidebar */
+ .reconnect-button {
+     -fx-alignment: bottom-left;
+     -fx-padding: 10;
+     -fx-margin-top: auto;
+ }
+ 

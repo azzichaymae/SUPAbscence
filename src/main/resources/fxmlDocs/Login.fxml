@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="494.0" prefWidth="874.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.LoginController">
+   <children>
+      <ImageView fitHeight="32.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/logoSup.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="116.0" layoutY="114.0" text="CONNEXION" textAlignment="CENTER" textFill="#009688">
+         <font>
+            <Font name="Al Nile Bold" size="29.0" />
+         </font>
+      </Label>
+      <HBox layoutX="36.0" layoutY="213.0" prefHeight="86.0" prefWidth="336.0">
+         <children>
+            <VBox prefHeight="86.0" prefWidth="123.0">
+               <children>
+                  <Label text="Identifiant :">
+                     <VBox.margin>
+                        <Insets bottom="20.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="Mot de passe :">
+                     <VBox.margin>
+                        <Insets top="4.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox prefHeight="158.0" prefWidth="197.0">
+               <children>
+                  <TextField fx:id="ID" promptText="saisir votre ID">
+                     <VBox.margin>
+                        <Insets bottom="12.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <TextField fx:id="mdp" promptText="saisir votre mot de passe" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Button fx:id="connectBtn" layoutX="152.0" layoutY="306.0" mnemonicParsing="false" onAction="#connectUser" prefHeight="34.0" prefWidth="105.0" style="-fx-background-color: #009688;" text="Se connecter" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <ImageView blendMode="DARKEN" fitHeight="322.0" fitWidth="444.0" layoutX="416.0" layoutY="103.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/signIn.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="errorLabel" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="93.0" layoutY="357.0" prefHeight="17.0" prefWidth="223.0" textAlignment="CENTER" textFill="#f20101">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
